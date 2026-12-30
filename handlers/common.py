@@ -21,18 +21,18 @@ logger = logging.getLogger(__name__)
 
 
 def get_user_menu(is_admin: bool = False) -> ReplyKeyboardMarkup:
-    """Foydalanuvchilarga ko'rinadigan asosiy menyu (Admin tugmasi faqat adminlarga chiqadi)."""
+    """Foydalanuvchilarga ko'rinadigan rangli asosiy menyu (Admin tugmasi faqat adminlarga chiqadi)."""
     rows = [
         [
-            KeyboardButton(text="📝 Ingliz tili darajani tekshirish"),
-            KeyboardButton(text="📚 Grammatika bo'yicha test"),
+            KeyboardButton(text="📝 Ingliz tili darajani tekshirish", style="primary"),
+            KeyboardButton(text="📚 Grammatika bo'yicha test", style="primary"),
         ],
         [
-            KeyboardButton(text="🎬 Videodarslar"),
-            KeyboardButton(text="📘 Vada qilingan qo'llanmani olish"),
+            KeyboardButton(text="🎬 Videodarslar", style="success"),
+            KeyboardButton(text="📘 Vada qilingan qo'llanmani olish", style="success"),
         ],
         [
-            KeyboardButton(text="🎁 Konkurs va Sovg'a"),
+            KeyboardButton(text="🎁 Konkurs va Sovg'a", style="danger"),
             KeyboardButton(text="📊 Natijam va Qoidalar"),
         ],
     ]
@@ -43,10 +43,24 @@ def get_user_menu(is_admin: bool = False) -> ReplyKeyboardMarkup:
 
 def get_subscribe_keyboard(missing_channels: list[dict[str, Any]]) -> InlineKeyboardMarkup:
     buttons = [
-        [InlineKeyboardButton(text=f"📢 {ch['title']}ga obuna bo'lish", url=ch["invite_url"])]
+        [
+            InlineKeyboardButton(
+                text=f"📢 {ch['title']}ga obuna bo'lish",
+                url=ch["invite_url"],
+                style="primary",
+            )
+        ]
         for ch in missing_channels
     ]
-    buttons.append([InlineKeyboardButton(text="✅ Obunani tekshirish", callback_data="check_sub")])
+    buttons.append(
+        [
+            InlineKeyboardButton(
+                text="✅ Obunani tekshirish",
+                callback_data="check_sub",
+                style="success",
+            )
+        ]
+    )
     return InlineKeyboardMarkup(inline_keyboard=buttons)
 
 

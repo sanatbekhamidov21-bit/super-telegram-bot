@@ -71,18 +71,19 @@ async def btn_grammar_test_menu(
 
     buttons = [
         [
-            InlineKeyboardButton(text=_lbl("A1"), callback_data="gquiz_lvl:A1"),
-            InlineKeyboardButton(text=_lbl("A2"), callback_data="gquiz_lvl:A2"),
+            InlineKeyboardButton(text=_lbl("A1"), callback_data="gquiz_lvl:A1", style="success"),
+            InlineKeyboardButton(text=_lbl("A2"), callback_data="gquiz_lvl:A2", style="success"),
         ],
         [
-            InlineKeyboardButton(text=_lbl("B1"), callback_data="gquiz_lvl:B1"),
-            InlineKeyboardButton(text=_lbl("B2"), callback_data="gquiz_lvl:B2"),
+            InlineKeyboardButton(text=_lbl("B1"), callback_data="gquiz_lvl:B1", style="primary"),
+            InlineKeyboardButton(text=_lbl("B2"), callback_data="gquiz_lvl:B2", style="primary"),
         ],
         [
-            InlineKeyboardButton(text=_lbl("C1"), callback_data="gquiz_lvl:C1"),
+            InlineKeyboardButton(text=_lbl("C1"), callback_data="gquiz_lvl:C1", style="danger"),
             InlineKeyboardButton(
                 text=f"🌐 Aralash ({min(QUIZ_SIZE, total_all)} ta / {total_all} bazadan)",
                 callback_data="gquiz_lvl:ALL",
+                style="primary",
             ),
         ],
     ]
@@ -108,7 +109,7 @@ async def _send_grammar_question(target: Message, state: FSMContext) -> None:
             [InlineKeyboardButton(text=f"B) {q['option_b']}", callback_data="gquiz_ans:B")],
             [InlineKeyboardButton(text=f"C) {q['option_c']}", callback_data="gquiz_ans:C")],
             [InlineKeyboardButton(text=f"D) {q['option_d']}", callback_data="gquiz_ans:D")],
-            [InlineKeyboardButton(text="❌ Testni to'xtatish", callback_data="gquiz_stop")],
+            [InlineKeyboardButton(text="❌ Testni to'xtatish", callback_data="gquiz_stop", style="danger")],
         ]
     )
     await target.answer(

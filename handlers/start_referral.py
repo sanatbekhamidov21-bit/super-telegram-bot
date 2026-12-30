@@ -114,6 +114,7 @@ async def _build_user_video_groups_kb(db: Database) -> tuple[str, InlineKeyboard
             InlineKeyboardButton(
                 text=f"📁 {g['name']} ({g['video_count']} ta video)",
                 callback_data=f"vgrp:{g['id']}",
+                style="primary",
             )
         ]
         for g in non_empty
@@ -177,11 +178,18 @@ async def cb_open_video_group(
                 InlineKeyboardButton(
                     text=f"▶️ {idx}. {lsn['title'][:34]}",
                     callback_data=f"vplay:{lsn['id']}",
+                    style="primary",
                 )
             ]
         )
     buttons.append(
-        [InlineKeyboardButton(text="📥 Barcha videolarni olish", callback_data=f"vplay_all:{group_id}")]
+        [
+            InlineKeyboardButton(
+                text="📥 Barcha videolarni olish",
+                callback_data=f"vplay_all:{group_id}",
+                style="success",
+            )
+        ]
     )
     buttons.append([InlineKeyboardButton(text="⬅️ Guruhlarga qaytish", callback_data="vgrp_back")])
 
@@ -257,7 +265,13 @@ async def btn_promised_guide(
     if guide_link:
         kb = InlineKeyboardMarkup(
             inline_keyboard=[
-                [InlineKeyboardButton(text="📘 Qo'llanma kanaliga o'tish", url=guide_link)]
+                [
+                    InlineKeyboardButton(
+                        text="📘 Qo'llanma kanaliga o'tish",
+                        url=guide_link,
+                        style="primary",
+                    )
+                ]
             ]
         )
         await message.answer(
@@ -292,9 +306,16 @@ async def btn_referral_link(
                 InlineKeyboardButton(
                     text="📤 Do'stlarga ulashish",
                     switch_inline_query=f"\n🎁 Bepul ingliz tili darslari va sovg'a kanalga qo'shiling!\n{ref_link}",
+                    style="primary",
                 )
             ],
-            [InlineKeyboardButton(text="🎓 Sovg'ani olish (Yopiq kanal)", callback_data="claim_gift_btn")],
+            [
+                InlineKeyboardButton(
+                    text="🎓 Sovg'ani olish (Yopiq kanal)",
+                    callback_data="claim_gift_btn",
+                    style="success",
+                )
+            ],
         ]
     )
 
