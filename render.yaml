@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: super-telegram-bot
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: MAIN_CHANNEL_ID
+        sync: false
+      - key: MAIN_CHANNEL_URL
+        sync: false
+      - key: PRIVATE_CHANNEL_ID
+        sync: false
+      - key: REFERRAL_GOAL
+        value: "3"
+      - key: TIMEZONE
+        value: "Asia/Tashkent"

@@ -1,0 +1,16 @@
+# Python va muhit
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Maxfiy kalitlar va sessiyalar (GitHub ga ASLO yuklanmasin!)
+.env
+*.session
+*.session-journal
+
+# Lokal baza va vaqtinchalik rasmlar
+data/*.db
+data/*.db-journal
+data/generated/
