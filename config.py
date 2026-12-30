@@ -55,6 +55,7 @@ class Config:
     auto_reply_enabled: bool
     auto_reply_cooldown_minutes: int
     db_path: Path
+    database_url: str
     templates_path: Path
     generated_dir: Path
 
@@ -88,6 +89,7 @@ def load_config() -> Config:
         auto_reply_enabled=_parse_bool(os.getenv("AUTO_REPLY_ENABLED"), True),
         auto_reply_cooldown_minutes=cooldown,
         db_path=BASE_DIR / "data" / "bot.db",
+        database_url=os.getenv("DATABASE_URL", "").strip(),
         templates_path=BASE_DIR / "data" / "post_templates.json",
         generated_dir=BASE_DIR / "data" / "generated",
     )

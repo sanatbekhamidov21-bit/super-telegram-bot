@@ -46,7 +46,7 @@ async def main() -> None:
         logger.error("Iltimos, .env (yoki Environment Variables) da haqiqiy BOT_TOKEN ni kiriting!")
         sys.exit(1)
 
-    db = Database(config.db_path)
+    db = Database(config.db_path, database_url=config.database_url)
     await db.init(
         default_referral_goal=config.referral_goal,
         default_auto_reply=config.auto_reply_enabled,
@@ -81,6 +81,7 @@ async def main() -> None:
     finally:
         if health_runner:
             await health_runner.cleanup()
+        await db.close()
         await bot.session.close()
 
 
